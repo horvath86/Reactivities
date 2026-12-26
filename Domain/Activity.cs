@@ -27,5 +27,9 @@ namespace Domain
         public double Latitude { get; set; }
 
         public double Longitude { get; set; }
+
+        //nav properties
+
+        public ICollection<ActivityAttendee> Attendees { get; set; } = [];
     }
 }

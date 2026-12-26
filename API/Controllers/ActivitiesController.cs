@@ -14,14 +14,14 @@ namespace API.Controllers
     {
         
         [HttpGet]
-        public async Task<ActionResult<List<Activity>>> getActivities()
+        public async Task<ActionResult<List<ActivityDto>>> getActivities()
         {
             return await Mediator.Send(new GetActivityList.Query());
         }
 
        
         [HttpGet("{id}")]
-        public async Task<ActionResult<Activity>> getActivity(string id)
+        public async Task<ActionResult<ActivityDto>> getActivity(string id)
         {
            return HandleResult(await Mediator.Send(new GetActivityDetails.Query { Id = id }));
         }
@@ -29,21 +29,32 @@ namespace API.Controllers
         [HttpPost]
         public async Task<ActionResult<string>> createActivity(CreateActivityDto activityDto)
         {
+
             return HandleResult(await Mediator.Send(new CreateActivity.Command { ActivityDto = activityDto }));
         }
 
-        [HttpPut]
-        public async Task<ActionResult> editActivity(EditActivityDto activity)
+        [HttpPut("{id}")]
+        [Authorize(Policy ="IsActivityHost")]
+        public async Task<ActionResult> editActivity(EditActivityDto activity, string id)
         {
+            activity.Id = id;
             return HandleResult(await Mediator.Send(new EditActivity.Command { ActivityDto = activity }));
            
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "IsActivityHost")]
         public async Task<ActionResult> deleteActivity(string id)
         {
             return HandleResult(await Mediator.Send(new DeleteActivity.Command { Id = id }));
             
         }
+
+        [HttpPost("{id}/attend")]
+        public async Task<ActionResult> Attend(string id)
+        {
+            return HandleResult(await Mediator.Send(new UpdateAttendance.Command { Id = id }));
+        }
+
     }
 }

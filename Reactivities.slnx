@@ -2,5 +2,6 @@
   <Project Path="API/API.csproj" />
   <Project Path="Application/Application.csproj" />
   <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" Id="c376e406-9f6f-4804-ad76-5241c56a3cac" />
   <Project Path="Persistence/Persistence.csproj" />
 </Solution>
