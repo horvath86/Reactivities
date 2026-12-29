@@ -2,17 +2,14 @@
 using Application.Profiles.DTOs;
 using AutoMapper;
 using Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Application.Core
 {
-    public class MappingProfiles :Profile
+    public class MappingProfiles : Profile
     {
         public MappingProfiles()
         {
-            CreateMap<Activity,Activity>();
+            CreateMap<Activity, Activity>();
             CreateMap<CreateActivityDto, Activity>();
             CreateMap<EditActivityDto, Activity>();
             CreateMap<Activity, ActivityDto>()
@@ -26,6 +23,10 @@ namespace Application.Core
                 .ForMember(d => d.ImageUrl, o => o.MapFrom(s => s.User.ImageUrl))
                 .ForMember(d => d.Id, o => o.MapFrom(s => s.User.Id));
             CreateMap<User, UserProfile>();
+            CreateMap<Comment, CommentDto>()
+                .ForMember(d => d.DisplayName, o => o.MapFrom(s => s.User.DisplayName))
+                .ForMember(d => d.UserId, o => o.MapFrom(s => s.User.Id))
+                .ForMember(d => d.ImageUrl, o => o.MapFrom(s => s.User.ImageUrl));
 
         }
     }

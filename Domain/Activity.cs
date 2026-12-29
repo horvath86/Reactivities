@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Domain
+﻿namespace Domain
 {
     public class Activity
     {
@@ -31,5 +27,7 @@ namespace Domain
         //nav properties
 
         public ICollection<ActivityAttendee> Attendees { get; set; } = [];
+
+        public ICollection<Comment> Comments { get; set; } = [];
     }
 }
